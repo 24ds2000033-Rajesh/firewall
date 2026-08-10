@@ -130,7 +130,7 @@ def firewall_endpoint(payload: ActionPayload):
 def openrouter_llm_proxy(req: LLMCompletionRequest):
     """Optional wrapper to query models via OpenRouter (supports OpenAI, Gemini, etc.)"""
     if not OPENROUTER_API_KEY:
-        raise HTTPException(status_code=500, status.DETAIL="OpenRouter API Key not configured on server.")
+        raise HTTPException(status_code=500, detail="OpenRouter API Key not configured on server.")
     
     headers = {
         "Authorization": f"Bearer {OPENROUTER_API_KEY}",
